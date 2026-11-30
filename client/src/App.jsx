@@ -6,6 +6,7 @@ import Meditations from "./Meditations.jsx";
 import Support from "./Support.jsx";
 import Homework from "./Homework.jsx";
 import Report from "./Report.jsx";
+import Help from "./Help.jsx";
 
 const API = "http://localhost:5000/api";
 
@@ -66,6 +67,7 @@ export default function App() {
         <Support />
         <Homework />
         <Report />
+        <Help />
       </div>
     );
   }

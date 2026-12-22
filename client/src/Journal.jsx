@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:5000/api";
+import { API } from "./api.js";
 
 export default function Journal() {
   const token = localStorage.getItem("token");

@@ -15,7 +15,11 @@ import helpRoutes from "./routes/help.js";
 dotenv.config();
 
 const app = express();
-app.use(cors());
+
+const allowedOrigins = process.env.CLIENT_URL
+  ? process.env.CLIENT_URL.split(",").map((s) => s.trim())
+  : true;
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 app.get("/api/health", async (req, res) => {

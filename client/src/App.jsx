@@ -8,7 +8,7 @@ import Homework from "./Homework.jsx";
 import Report from "./Report.jsx";
 import Help from "./Help.jsx";
 
-const API = "http://localhost:5000/api";
+import { API } from "./api.js";
 
 export default function App() {
   const [mode, setMode] = useState("login");

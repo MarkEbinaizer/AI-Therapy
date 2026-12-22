@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const API = "http://localhost:5000/api";
+import { API } from "./api.js";
 const PERIODS = [7, 14, 30, 90];
 
 function fmt(n) {

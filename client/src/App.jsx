@@ -7,6 +7,7 @@ import Support from "./Support.jsx";
 import Homework from "./Homework.jsx";
 import Report from "./Report.jsx";
 import Help from "./Help.jsx";
+import Progress from "./Progress.jsx";
 
 import { API } from "./api.js";
 
@@ -60,6 +61,7 @@ export default function App() {
         <h1>Welcome, {user.name}</h1>
         <p>You're logged in as {user.email}</p>
         <button onClick={logout}>Log out</button>
+        <Progress />
         <Moods />
         <Journal />
         <Exercises/>

@@ -11,6 +11,7 @@ import supportRoutes from "./routes/support.js";
 import homeworkRoutes from "./routes/homework.js";
 import reportRoutes from "./routes/report.js";
 import helpRoutes from "./routes/help.js";
+import progressRoutes from "./routes/progress.js";
 
 dotenv.config();
 
@@ -40,5 +41,6 @@ app.use("/api/support", supportRoutes);
 app.use("/api/homework", homeworkRoutes);
 app.use("/api/report", reportRoutes);
 app.use("/api/help", helpRoutes);
+app.use("/api/progress", progressRoutes);
 
 app.listen(process.env.PORT || 5000, () => console.log("Server running"));

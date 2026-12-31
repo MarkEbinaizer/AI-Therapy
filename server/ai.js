@@ -89,3 +89,21 @@ export async function analyzeThought(thought, situation) {
     return { distortions: [], reframe: null, crisis: false, failed: true };
   }
 }
+
+export async function weeklyInsight(stats) {
+  if (!ai) return null;
+  try {
+    const response = await ai.models.generateContent({
+      model: MODEL,
+      contents: `Stats from the last 14 days: ${JSON.stringify(stats)}`,
+      config: {
+        systemInstruction:
+          "You write a short, warm, honest progress note (3 to 4 sentences) for someone using a CBT self-help app. Use only the numbers given. Celebrate effort and consistency, mention one trend if there is one, and suggest one small next step. Do not diagnose, do not give medical advice, and do not claim the numbers prove improvement. If there is very little data, say so kindly.",
+      },
+    });
+    return response.text ? response.text.slice(0, 800) : null;
+  } catch (err) {
+    console.error("AI insight error:", err.message);
+    return null;
+  }
+}
